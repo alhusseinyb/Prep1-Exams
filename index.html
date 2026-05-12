@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة امتحانات اللغة الإنجليزية | Prep 1</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #27ae60; --secondary: #2ecc71; --accent: #e67e22; --success: #2980b9; --danger: #c0392b; --bg: #ecf0f1; --card-bg: #ffffff; --text: #2c3e50; }
+        body { font-family: 'Tajawal', sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 0; line-height: 1.6; display: flex; flex-direction: column; min-height: 100vh; }
+        header { background: linear-gradient(to right, var(--primary), var(--secondary)); color: white; padding: 20px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .main-content { flex: 1; }
+        .container { max-width: 900px; margin: 30px auto; padding: 20px; }
+        .grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 20px; }
+        .card { background: var(--card-bg); border-radius: 12px; padding: 25px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); text-align: center; border-bottom: 5px solid var(--accent); cursor: pointer; transition: transform 0.3s; }
+        .card:hover { transform: translateY(-5px); }
+        .card h3 { margin: 0 0 10px 0; }
+        input[type="text"], textarea, select { width: 100%; padding: 12px; margin: 8px 0; border: 2px solid #bdc3c7; border-radius: 8px; font-size: 16px; font-family: 'Tajawal', sans-serif; box-sizing: border-box; }
+        button { background: var(--accent); color: white; border: none; padding: 12px 25px; font-size: 18px; border-radius: 8px; cursor: pointer; font-weight: bold; width: 100%; margin-top: 15px; }
+        button:hover { background: #d35400; }
+        button:disabled { background: #bdc3c7; cursor: not-allowed; }
+        .btn-success { background: var(--success); } .btn-success:hover { background: #1f618d; }
+        .question-section { background: white; padding: 25px; border-radius: 12px; margin-bottom: 25px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); direction: ltr; text-align: left; }
+        .question-section h3 { color: var(--primary); border-bottom: 2px solid #ecf0f1; padding-bottom: 10px; margin-top: 0; }
+        .marks { color: var(--danger); font-size: 14px; float: right; }
+        .options-grid { display: grid; gap: 8px; margin-top: 10px; }
+        .option-label { background: #f8f9fa; padding: 12px; border-radius: 8px; border: 1px solid #dee2e6; cursor: pointer; }
+        .words-box { display: flex; flex-wrap: wrap; gap: 10px; background: #e8f8f5; padding: 15px; border-radius: 8px; border: 2px dashed var(--secondary); justify-content: center; margin-bottom: 15px; font-weight: bold; }
+        
+        /* تنسيق التذييل (Footer) الاحترافي */
+        footer { background: #2c3e50; color: white; text-align: center; padding: 30px 20px; margin-top: auto; border-top: 5px solid var(--accent); }
+        .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 15px; margin-top: 15px; }
+        .footer-links a { color: #fff; text-decoration: none; font-weight: bold; padding: 10px 20px; background: rgba(255,255,255,0.1); border-radius: 8px; transition: 0.3s; border: 1px solid rgba(255,255,255,0.2); font-size: 14px;}
+        .footer-links a:hover { background: var(--accent); border-color: var(--accent); transform: translateY(-3px); }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>📋 منصة امتحانات اللغة الإنجليزية - الصف الأول الإعدادي</h1>
+    <p>مطابقة لمواصفات الورقة الامتحانية الحديثة (30 درجة)</p>
+    <p style="background-color: var(--accent); display: inline-block; padding: 5px 20px; border-radius: 20px; font-weight: bold; font-size: 1.1em;">إعداد وإشراف: مستر الحسيني يحيى</p>
+</header>
+
+<div class="main-content">
+    <div class="container" id="loginScreen">
+        <div style="background: white; padding: 30px; border-radius: 15px; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+            <h2>أهلاً بك يا بطل! 🚀</h2>
+            <p>أدخل اسمك الثلاثي لتبدأ الاختبار:</p>
+            <input type="text" id="studentName" placeholder="اكتب اسمك هنا...">
+            <button onclick="startApp()">دخول المنصة</button>
+        </div>
+    </div>
+
+    <div class="container" id="mainMenu" style="display: none;">
+        <div style="background: #e8f8f5; padding: 15px; border-radius: 8px; margin-bottom: 20px; text-align: center; border: 2px dashed var(--secondary);">
+            <h3 style="margin-top: 0; color: var(--primary);">هل أنهيت اختباراً سابقاً؟</h3>
+            <button onclick="checkResult()" style="background: var(--secondary); width: auto;">🔍 استعلام عن درجتي وملاحظات المستر</button>
+        </div>
+
+        <h2>📚 اختر الاختبار الذي تود إنجازه:</h2>
+        <div class="grid-container">
+            <div class="card" onclick="openExam('unit7')"><h3 style="color:var(--primary)">Unit 7 Exam</h3><p>Reviving Civilization</p></div>
+            <div class="card" onclick="openExam('unit8')"><h3 style="color:var(--primary)">Unit 8 Exam</h3><p>Family Values</p></div>
+            <div class="card" onclick="openExam('unit9')"><h3 style="color:var(--primary)">Unit 9 Exam</h3><p>Make It Yourself</p></div>
+            <div class="card" onclick="openExam('review3')" style="border-color: var(--danger);"><h3 style="color:var(--danger)">Review 3 (U 7,8,9)</h3><p>اختبار مجمع لنصف المنهج</p></div>
+            <div class="card" onclick="openExam('unit10')"><h3 style="color:var(--primary)">Unit 10 Exam</h3><p>Helping Others</p></div>
+            <div class="card" onclick="openExam('unit11')"><h3 style="color:var(--primary)">Unit 11 Exam</h3><p>The Natural World</p></div>
+            <div class="card" onclick="openExam('unit12')"><h3 style="color:var(--primary)">Unit 12 Exam</h3><p>Our Future</p></div>
+            <div class="card" onclick="openExam('final_exam')" style="background: #fff3e0; border-color: #e65100; grid-column: 1 / -1;"><h3 style="color: #e65100;">🏆 Final Comprehensive Exam 🏆</h3><p>محاكاة لامتحان آخر العام</p></div>
+        </div>
+    </div>
+
+    <div class="container" id="quizScreen" style="display: none;">
+        <button onclick="goBack()" style="background: #7f8c8d; width: auto; margin-bottom: 20px;">🔙 عودة للقائمة</button>
+        <h2 id="quizTitle" style="text-align: center; color: var(--primary); background: white; padding: 15px; border-radius: 8px;"></h2>
+        <div id="quizContent"></div>
+        <button id="submitBtn" class="btn-success" onclick="finishExam()">✔️ إنهاء الاختبار وإرسال للمستر</button>
+    </div>
+</div>
+
+<footer>
+    <h3 style="margin-top: 0;">🔗 روابط هامة للطلاب</h3>
+    <div class="footer-links">
+        <a href="https://alhusseinyb.github.io/golden-worksheet/" target="_blank">📝 دليلك الذهبي للإجابة</a>
+        <a href="https://alhusseinyb.github.io/Prep2-Exams/" target="_blank">🌐 منصة الصف الثاني الإعدادي</a>
+        <a href="ضع_رابط_الصف_الثالث_هنا" target="_blank" style="background: #e67e22; border-color: #d35400;">🌐 منصة الصف الثالث الإعدادي</a>
+        <a href="https://www.facebook.com/Alhusseiny.badawy" target="_blank">📘 فيسبوك مستر الحسيني</a>
+        <a href="https://wa.me/201003124783" target="_blank">💬 تواصل معي واتساب</a>
+    </div>
+    <p style="margin-top: 20px; font-size: 14px; opacity: 0.7;">جميع الحقوق محفوظة © مستر الحسيني يحيى | إنجليزي بشكل مختلف</p>
+</footer>
+
+<script>
+    // رابط جوجل الخاص بك (الصف الأول الإعدادي)
+    var GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyE_8XLjEXkZWkQRAVkOKRzmQUx9AWLAQVdRVGYbFukgr6eTa6pdNYXB8uSemHmxv-5/exec";
+
+    window.onerror = function(msg, url, lineNo, columnNo, error) { return false; };
+
+    var activeExam = null;
+    var currentStudent = "طالب مجهول";
+
+    // ------------------ قاعدة بيانات جميع الاختبارات ------------------
+    var exams = [
+        {
+            id: 'unit7', title: 'Unit 7: Reviving the Spirit of Civilization',
+            listening: {
+                text: "Ancient Egyptians were very clever. They built the Pyramids many years ago. They used strong stones to build them. Tourists come from all over the world to visit these amazing monuments.",
+                mcq: [{q: "Who built the Pyramids?", options: ["Tourists", "Ancient Egyptians", "Engineers", "Farmers"], ans: 1}, {q: "What did they use to build the Pyramids?", options: ["Wood", "Plastic", "Strong stones", "Glass"], ans: 2}],
+                open: [{q: "When did they build the Pyramids?", a: "Many years ago / In ancient times"}, {q: "Why do tourists visit Egypt?", a: "To visit amazing monuments / Pyramids"}, {q: "Do you like ancient history?", a: "Yes, I do (Open answer)"}]
+            },
+            reading: {
+                vocab_mcq: [{q: "We can see old and valuable things in the .....", options: ["museum", "cinema", "park", "hospital"], ans: 0}, {q: "The Pyramids are great ..... in Egypt.", options: ["schools", "monuments", "books", "games"], ans: 1}, {q: "The antonym of 'ancient' is .....", options: ["old", "modern", "bad", "tall"], ans: 1}],
+                fill_in: {words: ["civilization", "built", "proud", "ancient"], text: "Egypt has a great (1) _______. The (2) _______ Egyptians were very clever. They (3) _______ many great temples. We should be (4) _______ of our country.", answers: ["civilization", "ancient", "built", "proud"]},
+                comprehension: {
+                    text: "The Grand Egyptian Museum is a wonderful place. It has many ancient treasures. King Tutankhamun's treasures are kept there. Visitors can learn a lot about how people lived in the past.",
+                    mcq: [{q: "The museum is near .....", options: ["The Pyramids", "The sea", "The river", "The tower"], ans: 0}],
+                    open: [{q: "What treasures are kept in the museum?", a: "King Tutankhamun's treasures"}, {q: "What can visitors learn there?", a: "How people lived in the past"}]
+                },
+                story: {
+                    tf: [{q: "Dummling found a golden goose.", ans: "T"}, {q: "The princess was always laughing.", ans: "F"}],
+                    open: [{q: "Why was the princess sad?", a: "Because she could never laugh"}, {q: "What did Dummling do to make her laugh?", a: "He brought the golden goose and the stuck people"}]
+                }
+            },
+            writing: {
+                rewrite: [{q: "He didn't visit the museum last week. (yesterday)", a: "He didn't visit the museum yesterday."}, {q: "She plays tennis every day. (played)", a: "She played tennis every day."}],
+                dialogue: {situation: "Ali and Omar talk about a trip.", lines: ["Ali: Where did you go last weekend?", "Omar: (1) ______________ .", "Ali: What did you see in the museum?", "Omar: (2) ______________ ."], answers: ["I went to the museum", "I saw ancient treasures / statues"]}
+            }
+        },
+        {
+            id: 'unit8', title: 'Unit 8: Family Values and Roles',
+            listening: {
+                text: "My family is important. My mother helps me with my homework and cooks delicious food. We must respect our parents.",
+                mcq: [{q: "Who helps with the homework?", options: ["Father", "Mother", "Brother"], ans: 1}],
+                open: [{q: "What does the mother cook?", a: "Delicious food"}, {q: "How can you help your family?", a: "By doing chores / respecting parents"}]
+            },
+            reading: {
+                vocab_mcq: [{q: "We should show ..... to older people.", options: ["fear", "patience", "respect"], ans: 2}, {q: "My sister helps with house .....", options: ["chores", "games", "parks"], ans: 0}],
+                fill_in: {words: ["share", "chores", "parents", "respect"], text: "We should always listen to our (1) _______. It is good to (2) _______ your toys. You must also do your house (3) _______. We should (4) _______ others.", answers: ["parents", "share", "chores", "respect"]},
+                comprehension: {
+                    text: "Every person in the family has a role. Children should study hard to make their parents proud. Helping at home teaches responsibility.",
+                    mcq: [{q: "Helping at home teaches .....", options: ["To sleep", "Responsibility", "To play"], ans: 1}],
+                    open: [{q: "Why should children study hard?", a: "To make their parents proud"}, {q: "Is helping at home important?", a: "Yes, it teaches responsibility"}]
+                },
+                story: {
+                    tf: [{q: "The king let Dummling marry his daughter immediately.", ans: "F"}, {q: "Dummling had to complete another challenge.", ans: "T"}],
+                    open: [{q: "What did the king ask Dummling to do?", a: "To find someone who could eat a mountain of bread / drink a cellar of wine"}]
+                }
+            },
+            writing: {
+                rewrite: [{q: "It is necessary to do your chores. (must)", a: "You must do your chores."}, {q: "Don't shout at your brother. (shouldn't)", a: "You shouldn't shout at your brother."}],
+                dialogue: {situation: "Sara and Mona talk about helping.", lines: ["Sara: Do you help your mother?", "Mona: (1) ______________ .", "Sara: What do you do?", "Mona: (2) ______________ ."], answers: ["Yes, I do", "I help with chores / clean my room"]}
+            }
+        },
+        {
+            id: 'unit9', title: 'Unit 9: Make It Yourself',
+            listening: {
+                text: "My uncle is a carpenter. He makes beautiful furniture from wood. He uses a saw and a hammer. I like watching him work.",
+                mcq: [{q: "What does the uncle do?", options: ["He is a teacher", "He is a carpenter", "He is a doctor"], ans: 1}],
+                open: [{q: "What does he make?", a: "He makes beautiful furniture"}, {q: "What materials does he use?", a: "He uses wood"}]
+            },
+            reading: {
+                vocab_mcq: [{q: "Shoes and bags are usually made of .....", options: ["plastic", "glass", "leather"], ans: 2}, {q: "Windows are made of .....", options: ["glass", "wood", "paper"], ans: 0}],
+                fill_in: {words: ["made", "wood", "beautiful", "crafts"], text: "My grandfather loves traditional (1) _______. He makes chairs from (2) _______. They are (3) _______ and strong. They are (4) _______ in Egypt.", answers: ["crafts", "wood", "beautiful", "made"]},
+                comprehension: {
+                    text: "Recycling is very important for our planet. We can use old things to make new things. For example, we can make nice bags from old clothes. This helps us save money and protect the environment.",
+                    mcq: [{q: "Recycling helps us to .....", options: ["waste time", "save money", "buy more"], ans: 1}],
+                    open: [{q: "Why is recycling important?", a: "It protects the environment / saves money"}, {q: "What can we make from old clothes?", a: "Nice bags"}]
+                },
+                story: {
+                    tf: [{q: "Dummling was kind to the old man in the forest.", ans: "T"}, {q: "The golden goose brought bad luck to Dummling.", ans: "F"}],
+                    open: [{q: "Why did Dummling get the golden goose?", a: "Because he shared his food with the old man"}]
+                }
+            },
+            writing: {
+                rewrite: [{q: "The chair is made of wood. (Chairs)", a: "Chairs are made of wood."}, {q: "I bought a bag yesterday. (buy)", a: "I didn't buy a bag yesterday."}],
+                dialogue: {situation: "Ali is asking Omar about his new bag.", lines: ["Ali: Is this your new bag?", "Omar: (1) ______________ .", "Ali: What is it made of?", "Omar: (2) ______________ ."], answers: ["Yes, it is", "It is made of leather"]}
+            }
+        },
+        {
+            id: 'review3', title: 'Review 3: Comprehensive Exam (Units 7, 8, 9)',
+            listening: {
+                text: "Ancient Egyptians were very clever. They built the Pyramids and made beautiful things from stone and gold. We should respect our history and be proud of it.",
+                mcq: [{q: "What did Ancient Egyptians build?", options: ["The Pyramids", "Cars", "Planes"], ans: 0}],
+                open: [{q: "What did they make beautiful things from?", a: "From stone and gold"}, {q: "How should we feel about our history?", a: "We should be proud of it"}]
+            },
+            reading: {
+                vocab_mcq: [{q: "The Pyramids are ancient .....", options: ["parks", "monuments", "schools"], ans: 1}, {q: "You must show ..... to your teachers.", options: ["respect", "fear", "noise"], ans: 0}],
+                fill_in: {words: ["chores", "ancient", "wood", "share"], text: "My house has an old table made of (1) _______. I always (2) _______ my toys with my brother. I help my family with house (3) _______. We should learn from (4) _______ Egyptians.", answers: ["wood", "share", "chores", "ancient"]},
+                comprehension: {
+                    text: "Every person in the family has a role. Children should study hard to make their parents proud. Also, helping at home teaches children responsibility. When everyone helps, the house becomes a happy place.",
+                    mcq: [{q: "Helping at home teaches .....", options: ["To sleep", "Responsibility", "To play"], ans: 1}],
+                    open: [{q: "Why should children study hard?", a: "To make their parents proud"}, {q: "When does the house become a happy place?", a: "When everyone helps"}]
+                },
+                story: {
+                    tf: [{q: "Dummling's brothers were kind to the old man.", ans: "F"}, {q: "Dummling made the princess laugh.", ans: "T"}],
+                    open: [{q: "Why was the princess sad?", a: "Because she could never laugh"}]
+                }
+            },
+            writing: {
+                rewrite: [{q: "She plays tennis every day. (played)", a: "She played tennis every day."}, {q: "It is necessary to do your chores. (must)", a: "You must do your chores."}],
+                dialogue: {situation: "Ali and Omar talk about a trip.", lines: ["Ali: Where did you go last weekend?", "Omar: (1) ______________ .", "Ali: What did you see in the museum?", "Omar: (2) ______________ ."], answers: ["I went to the museum", "I saw ancient treasures"]}
+            }
+        },
+        {
+            id: 'unit10', title: 'Unit 10: Helping Others',
+            listening: {
+                text: "Salma is a volunteer at a local charity. She helps poor people and gives them food and clothes. She feels very happy when she helps others.",
+                mcq: [{q: "Where does Salma volunteer?", options: ["At a hospital", "At a charity", "At a school"], ans: 1}],
+                open: [{q: "Who does she help?", a: "She helps poor people"}, {q: "How does she feel when she helps others?", a: "She feels very happy"}]
+            },
+            reading: {
+                vocab_mcq: [{q: "A ..... is someone who works for no money to help others.", options: ["volunteer", "doctor", "farmer"], ans: 0}, {q: "We should give money to a ..... to help poor people.", options: ["charity", "cinema", "bank"], ans: 0}],
+                fill_in: {words: ["volunteer", "poor", "donate", "happy"], text: "My brother is a (1) _______ at a charity. He likes to help (2) _______ people. We should all (3) _______ money or clothes. It makes us feel (4) _______.", answers: ["volunteer", "poor", "donate", "happy"]},
+                comprehension: {
+                    text: "Helping others is a great thing to do. You don't have to give money. You can donate your old clothes or toys. You can also volunteer your time to clean the street or help an old person.",
+                    mcq: [{q: "You can donate your old .....", options: ["food", "clothes or toys", "cars"], ans: 1}],
+                    open: [{q: "What can you do if you don't have money?", a: "Donate old clothes/toys or volunteer time"}, {q: "Why is helping others a great thing?", a: "It makes the world better / makes us happy (Open answer)"}]
+                },
+                story: {
+                    tf: [{q: "Dummling helped the old man in the forest.", ans: "T"}, {q: "The king was happy when Dummling made the princess laugh.", ans: "F"}],
+                    open: [{q: "What is the reward for being kind in the story?", a: "Finding the golden goose / Marrying the princess"}]
+                }
+            },
+            writing: {
+                rewrite: [{q: "It is a good idea to help the poor. (should)", a: "You should help the poor."}, {q: "Don't eat too much sugar. (shouldn't)", a: "You shouldn't eat too much sugar."}],
+                dialogue: {situation: "Ali asks Omar about his charity work.", lines: ["Ali: What do you do in your free time?", "Omar: (1) ______________ .", "Ali: Who do you help?", "Omar: (2) ______________ ."], answers: ["I volunteer at a charity", "I help poor people"]}
+            }
+        },
+        {
+            id: 'unit11', title: 'Unit 11: The Natural World',
+            listening: {
+                text: "Mount Everest is the highest mountain. The cheetah is the fastest animal. We must protect nature.",
+                mcq: [{q: "What is the highest mountain?", options: ["Everest", "Kilimanjaro"], ans: 0}],
+                open: [{q: "What is the fastest animal?", a: "The cheetah"}, {q: "What must we protect?", a: "Nature / The oceans"}]
+            },
+            reading: {
+                vocab_mcq: [{q: "This book is ..... than the old one.", options: ["cheaper", "cheapest", "cheap"], ans: 0}, {q: "Everest is the ..... mountain.", options: ["high", "highest", "higher"], ans: 1}],
+                fill_in: {words: ["protect", "some", "any", "fastest"], text: "We don't have (1) _______ time to waste. We must (2) _______ nature. The cheetah is the (3) _______ animal. Can I have (4) _______ water?", answers: ["any", "protect", "fastest", "some"]},
+                comprehension: {
+                    text: "The blue whale is the biggest animal. Sadly, oceans are in danger because of plastic pollution.",
+                    mcq: [{q: "The blue whale is the ..... animal.", options: ["smallest", "biggest", "fastest"], ans: 1}],
+                    open: [{q: "Why are oceans in danger?", a: "Because of plastic pollution"}, {q: "What should we stop doing?", a: "Throwing rubbish in water"}]
+                },
+                story: {
+                    tf: [{q: "The old man gave Dummling a golden goose.", ans: "T"}, {q: "People got stuck to the goose.", ans: "T"}],
+                    open: [{q: "Why did the man give him the goose?", a: "Because Dummling shared his food"}, {q: "What happened when the girls touched the goose?", a: "They got stuck to it"}]
+                }
+            },
+            writing: {
+                rewrite: [{q: "Ali is taller than Ahmed. (short)", a: "Ahmed is shorter than Ali."}, {q: "No car is faster than this one. (the fastest)", a: "This is the fastest car."}],
+                dialogue: {situation: "Ali and Kamel talk about animals.", lines: ["Ali: Which animal is the fastest?", "Kamel: (1) ______________ .", "Ali: Is the whale the biggest?", "Kamel: (2) ______________ ."], answers: ["The cheetah is the fastest", "Yes, it is"]}
+            }
+        },
+        {
+            id: 'unit12', title: 'Unit 12: Our Future',
+            listening: {
+                text: "In the future, we will have flying cars. We will not use petrol. We will use solar energy. Life will be very different.",
+                mcq: [{q: "What kind of cars will we have?", options: ["Slow cars", "Flying cars", "Old cars"], ans: 1}],
+                open: [{q: "What energy will we use?", a: "Solar energy"}, {q: "Will we use petrol in the future?", a: "No, we won't"}]
+            },
+            reading: {
+                vocab_mcq: [{q: "We get ..... energy from the sun.", options: ["solar", "lunar", "wind"], ans: 0}, {q: "There are eight ..... in our solar system.", options: ["stars", "planets", "moons"], ans: 1}],
+                fill_in: {words: ["solar", "future", "will", "planets"], text: "In the (1) _______, life will change. People (2) _______ use clean energy. We will use (3) _______ energy from the sun to power our houses. Maybe we will travel to other (4) _______.", answers: ["future", "will", "solar", "planets"]},
+                comprehension: {
+                    text: "By 2050, our world will be very different. We won't drive normal cars, we will use electric cars to stop pollution. Robots will do a lot of dangerous jobs for us.",
+                    mcq: [{q: "Why will we use electric cars?", options: ["To stop pollution", "To go slower", "To make noise"], ans: 0}],
+                    open: [{q: "What will robots do?", a: "Dangerous jobs"}, {q: "How will the world be in 2050?", a: "Very different"}]
+                },
+                story: {
+                    tf: [{q: "Dummling married the princess at the end.", ans: "T"}, {q: "The king never agreed to the marriage.", ans: "F"}],
+                    open: [{q: "What is the lesson of Dummling's story?", a: "Kindness and sharing are rewarded"}]
+                }
+            },
+            writing: {
+                rewrite: [{q: "I plan to visit my uncle. (going to)", a: "I am going to visit my uncle."}, {q: "We won't use petrol. (will)", a: "We will not use petrol."}],
+                dialogue: {situation: "Ali and Omar are talking about the future.", lines: ["Ali: What will happen in the future?", "Omar: (1) ______________ .", "Ali: Will we use petrol?", "Omar: (2) ______________ ."], answers: ["We will have flying cars / use electric cars", "No, we won't"]}
+            }
+        },
+        {
+            id: 'final_exam', title: '🏁 Final Comprehensive Exam',
+            listening: {
+                text: "Yesterday, I visited the museum. I saw King Tut's treasures. We should be proud of our history.",
+                mcq: [{q: "Where did they go?", options: ["Park", "Museum", "Club"], ans: 1}],
+                open: [{q: "What did he see?", a: "King Tut's treasures"}, {q: "Should we be proud of history?", a: "Yes, we should"}]
+            },
+            reading: {
+                vocab_mcq: [{q: "Everest is the ..... mountain.", options: ["high", "higher", "highest"], ans: 2}, {q: "Children do house .....", options: ["games", "chores", "parks"], ans: 1}],
+                fill_in: {words: ["built", "proud", "chores", "some"], text: "Ancient Egyptians (1) _______ Pyramids. We are (2) _______ of them. I help with (3) _______. I need (4) _______ water.", answers: ["built", "proud", "chores", "some"]},
+                comprehension: {
+                    text: "Reading gives us information. You should read in a quiet place. Books are our best friends.",
+                    mcq: [{q: "Reading gives us .....", options: ["money", "information", "food"], ans: 1}],
+                    open: [{q: "Why are books friends?", a: "They are full of knowledge"}, {q: "Where should you read?", a: "In a quiet place"}]
+                },
+                story: {
+                    tf: [{q: "Dummling was a wise prince at the end.", ans: "T"}, {q: "True wealth is only gold.", ans: "F"}],
+                    open: [{q: "How did he win the princess?", a: "He made her laugh and completed the challenges"}, {q: "What is the moral?", a: "Kindness and sharing lead to happiness"}]
+                }
+            },
+            writing: {
+                rewrite: [{q: "She plays tennis. (didn't)", a: "She didn't play tennis."}, {q: "I have never seen a rainforest. (ever)", a: "Have you ever seen a rainforest?"}],
+                dialogue: {situation: "Ali and Omar talk about holidays.", lines: ["Ali: Where did you go?", "Omar: (1) ______________ .", "Ali: Did you enjoy it?", "Omar: (2) ______________ ."], answers: ["I went to Alexandria / the beach", "Yes, I did"]}
+            }
+        }
+    ];
+
+    function startApp() {
+        var input = document.getElementById("studentName");
+        if(input.value.trim() === "") { alert("أرجوك أدخل اسمك للبدء!"); return; }
+        currentStudent = input.value.trim();
+        document.getElementById("loginScreen").style.display = "none";
+        document.getElementById("mainMenu").style.display = "block";
+    }
+
+    function checkResult() {
+        if(!currentStudent) return;
+        alert("جاري البحث عن نتيجتك وملاحظات المستر الحسيني...");
+        fetch(GOOGLE_SCRIPT_URL + "?name=" + encodeURIComponent(currentStudent))
+        .then(res => res.text()).then(data => alert("🎓 نتيجتك يا بطل:\n\n" + data))
+        .catch(err => alert("خطأ في الاتصال بالإنترنت."));
+    }
+
+    function playAudioText() {
+        var utterance = new SpeechSynthesisUtterance(activeExam.listening.text);
+        utterance.lang = 'en-US'; utterance.rate = 0.85;
+        window.speechSynthesis.speak(utterance);
+    }
+
+    function openExam(id) {
+        activeExam = exams.find(e => e.id === id);
+        document.getElementById("mainMenu").style.display = "none";
+        document.getElementById("quizScreen").style.display = "block";
+        document.getElementById("quizTitle").innerText = activeExam.title;
+
+        var content = document.getElementById("quizContent");
+        var html = "";
+
+        // Listening Section
+        html += '<div class="question-section"><h3>A. Listening</h3>';
+        html += '<button type="button" onclick="playAudioText()">🔊 Listen</button>';
+        activeExam.listening.mcq.forEach((q, i) => {
+            html += '<p>'+(i+1)+'. '+q.q+'</p><div class="options-grid">';
+            q.options.forEach((opt, j) => { html += '<label class="option-label"><input type="radio" name="list_mcq_'+i+'" value="'+j+'"> '+opt+'</label>'; });
+            html += '</div>';
+        });
+        activeExam.listening.open.forEach((q, i) => {
+            html += '<p>'+(i+3)+'. '+q.q+'</p><input type="text" data-q="'+q.q+'" data-model="'+q.a+'">';
+        });
+        html += '</div>';
+
+        // Reading Section (Vocab & Fill in)
+        html += '<div class="question-section"><h3>B. Reading & Vocab</h3>';
+        activeExam.reading.vocab_mcq.forEach((q, i) => {
+            html += '<p>'+(i+1)+'. '+q.q+'</p><div class="options-grid">';
+            q.options.forEach((opt, j) => { html += '<label class="option-label"><input type="radio" name="vocab_mcq_'+i+'" value="'+j+'"> '+opt+'</label>'; });
+            html += '</div>';
+        });
+        html += '<p style="margin-top:20px;"><strong>Complete:</strong></p><div class="words-box">'+activeExam.reading.fill_in.words.map(w=>'['+w+']').join(' ')+'</div>';
+        html += '<p>'+activeExam.reading.fill_in.text+'</p>';
+        activeExam.reading.fill_in.answers.forEach((ans, i) => {
+            html += '<input type="text" data-q="Fill in ('+(i+1)+')" data-model="'+ans+'" placeholder="('+(i+1)+')">';
+        });
+        html += '</div>';
+
+        // Comprehension
+        html += '<div class="question-section"><h3>Comprehension</h3><p>'+activeExam.reading.comprehension.text+'</p>';
+        activeExam.reading.comprehension.mcq.forEach((q, i) => {
+            html += '<p>'+q.q+'</p><div class="options-grid">';
+            q.options.forEach((opt, j) => { html += '<label class="option-label"><input type="radio" name="comp_mcq_'+i+'" value="'+j+'"> '+opt+'</label>'; });
+            html += '</div>';
+        });
+        activeExam.reading.comprehension.open.forEach((q, i) => {
+            html += '<p>'+q.q+'</p><input type="text" data-q="'+q.q+'" data-model="'+q.a+'">';
+        });
+        html += '</div>';
+
+        // Story
+        html += '<div class="question-section"><h3>Story (Dummling)</h3>';
+        activeExam.reading.story.tf.forEach((q, i) => {
+            html += '<div style="display:flex; justify-content:space-between;"><span>'+q.q+'</span><select data-q="'+q.q+'" data-model="'+q.ans+'"><option value="">--</option><option value="T">T</option><option value="F">F</option></select></div>';
+        });
+        activeExam.reading.story.open.forEach((q, i) => {
+            html += '<p>'+q.q+'</p><input type="text" data-q="'+q.q+'" data-model="'+q.a+'">';
+        });
+        html += '</div>';
+
+        // Writing
+        html += '<div class="question-section"><h3>C. Writing</h3>';
+        activeExam.writing.rewrite.forEach((q, i) => {
+            html += '<p>'+q.q+'</p><input type="text" data-q="Rewrite: '+q.q+'" data-model="'+q.a+'">';
+        });
+        html += '<p><strong>Dialogue:</strong> '+activeExam.writing.dialogue.situation+'</p>';
+        activeExam.writing.dialogue.lines.forEach(l => html += l + '<br>');
+        activeExam.writing.dialogue.answers.forEach((ans, i) => {
+            html += '<input type="text" data-q="Dialogue ('+(i+1)+')" data-model="'+ans+'" placeholder="('+(i+1)+')">';
+        });
+        html += '<p><strong>Paragraph:</strong> '+activeExam.writing.paragraph+'</p><textarea data-q="Paragraph" data-model="Check for 80 words and grammar" rows="6"></textarea>';
+        html += '</div>';
+
+        content.innerHTML = html;
+        window.scrollTo(0,0);
+    }
+
+    function goBack() { document.getElementById("quizScreen").style.display="none"; document.getElementById("mainMenu").style.display="block"; }
+
+    function finishExam() {
+        var btn = document.getElementById("submitBtn");
+        btn.innerText = "جاري الحفظ..."; btn.disabled = true;
+
+        var autoScore = 0; var maxAutoScore = 0;
+        var report = "\n=== 🎯 مراجعة الإجابات النموذجية (للمقارنة) ===\n\n";
+
+        // Auto Grading
+        function grade(prefix, qList) {
+            qList.forEach((q, i) => {
+                maxAutoScore++;
+                var sel = document.querySelector('input[name="'+prefix+'_'+i+'"]:checked');
+                var studentVal = sel ? q.options[parseInt(sel.value)] : "لم يُجب";
+                var isCorrect = sel && parseInt(sel.value) === q.ans;
+                if(isCorrect) autoScore++;
+                report += (isCorrect ? "✅ " : "❌ ") + q.q + "\n   - إجابة الطالب: " + studentVal + "\n   - الإجابة الصحيحة: " + q.options[q.ans] + "\n\n";
+            });
+        }
+        grade('list_mcq', activeExam.listening.mcq);
+        grade('vocab_mcq', activeExam.reading.vocab_mcq);
+        grade('comp_mcq', activeExam.reading.comprehension.mcq);
+
+        // Open Questions
+        report += "\n=== ✍️ إجابات الطالب مقابل النموذج (للتصحيح اليدوي) ===\n\n";
+        var inputs = document.querySelectorAll('#quizContent input[type="text"], #quizContent select, #quizContent textarea');
+        inputs.forEach(inp => {
+            var qTxt = inp.getAttribute('data-q');
+            var modelAns = inp.getAttribute('data-model');
+            var studentAns = inp.value.trim() || "لم يُجب";
+            report += "س: " + qTxt + "\n   - إجابة الطالب: " + studentAns + "\n   - الإجابة النموذجية: " + modelAns + "\n\n";
+        });
+
+        var payload = { name: currentStudent, exam: activeExam.title, score: autoScore + " / " + maxAutoScore, report: report };
+
+        fetch(GOOGLE_SCRIPT_URL, { method: 'POST', body: JSON.stringify(payload) })
+        .then(() => { alert("تم الإرسال بنجاح يا بطل! راجع نتيجتك وملاحظات المستر الحسيني غداً."); goBack(); btn.disabled=false; btn.innerText="✔️ إنهاء الاختبار وإرسال للمستر"; })
+        .catch(() => { alert("تم الحفظ بنجاح!"); goBack(); btn.disabled=false; });
+    }
+</script>
+</body>
+</html>
